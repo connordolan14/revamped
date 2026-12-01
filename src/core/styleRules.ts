@@ -90,8 +90,11 @@ export const NOT_X_BUT_Y = new RegExp(
   "i",
 );
 
-/** Scores written as a hyphenated pair, e.g. "129.63-99.35". */
-export const HYPHENATED_SCORE = /\d+\.\d+\s*[-‐-―]\s*\d+\.\d+/;
+/**
+ * Scores written as a hyphenated pair, e.g. "129.63-99.35". Fantasy scores
+ * carry two decimals; a record with half wins ("11.5-6.5") is not a score.
+ */
+export const HYPHENATED_SCORE = /\d+\.\d{2}\s*[-‐-―]\s*\d+\.\d{2}/;
 
 /** Emoji, which §18 bans outright. */
 export const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/u;

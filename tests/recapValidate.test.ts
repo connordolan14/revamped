@@ -204,6 +204,11 @@ describe("validateRecap", () => {
     expect(validateRecap(good({ body: [...body, "#fantasyfootball"] }), baseOpts()).errors.some((e) => e.rule === "hashtag")).toBe(true);
   });
 
+  it("allows a record with half wins", () => {
+    const r = validateRecap(good({ body: [...body, "Both teams are 11.5-6.5."] }), baseOpts());
+    expect(r.errors.some((e) => e.rule === "score_format")).toBe(false);
+  });
+
   it("allows a score written as a phrase", () => {
     const r = validateRecap(good({ body: [...body, "The final was 129.63 to 99.35."] }), baseOpts());
     expect(r.errors.some((e) => e.rule === "score_format")).toBe(false);
