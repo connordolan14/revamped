@@ -1,0 +1,111 @@
+{
+  "season": 2026,
+  "week": 12,
+  "generated_at": "2026-12-01T09:56:49.038Z",
+  "source_data_hash": "9a166a1ea35c3c0d",
+  "prompt_versions": {
+    "research": "recap-research-v1",
+    "writer": "recap-writer-v1",
+    "editor": "recap-editor-v1"
+  },
+  "models": {
+    "research": "claude-code-session",
+    "writer": "human",
+    "editor": "claude-code-session"
+  },
+  "recap": {
+    "title": "Week 12 Recap",
+    "body": [
+      "On Thanksgiving Day in 1928, a 41-year-old Jim Thorpe made his only appearance for the Chicago Cardinals in a 34-0 loss to the Bears. It was the last time the Cardinals would field a non-specialist over the age of 40 until Josh Johnson joined the team this November. Having exhausted the quarterback market, BrendanBall03 decided to get involved with this little piece of American sporting history, picking up Johnson for Sunday’s game against Washington. Johnson threw three interceptions, lost a fumble and contributed 1.8 fantasy points. Thorpe, who had already won two Olympic gold medals and played six seasons of Major League Baseball by the time he joined the Cardinals, was probably the better dynasty asset.",
+      "Brendan lost 105.18 to 99.24 against Mark 2.0, which has now won seven consecutive matchups despite failing to exceed 121 points in any of its last four. Patrick Mahomes and Josh Allen spent Thanksgiving night playing football in miserable weather in Buffalo, combining for 12.7 fantasy points. For those keeping track of the quarterback market, Michael Penix Jr. and Tommy DeVito combined for 25.42 this week, almost exactly twice the production of Allen and Mahomes.",
+      "Speaking of DeVito, for $450 I would expect Tommy Cutlets to cater Thanksgiving dinner at my house and stick around to help with the dishes. It Hurts When I Pitts spent that much of its FAAB budget acquiring the Patriots quarterback, who threw for 188 yards and two touchdowns in New England’s 35-10 win over the Chargers. Between DeVito, DeVonta Smith, Blake Corum, Jalen Coker and Chris Rodriguez Jr., Pitts put up a season-high 162.27 points against The Permanent Rebuild.",
+      "The particularly unfortunate part for Ackerly was that he had finally broken 100 points for the first time this season. Caleb Williams threw the game-winning touchdown to Rome Odunze with three seconds remaining against Detroit on Thanksgiving, and both players started for The Permanent Rebuild, combining for 49 points. Ackerly scored 109.07, would’ve beaten four other teams this week and still managed to lose by 53.20. At least somebody else is paying the $10 this time.",
+      "DeVonta Smith’s 200 receiving yards against Dallas came courtesy of Joe Milton, who spent Thanksgiving throwing a football as far as humanly possible while the Cowboys secondary worked out where it was going to land. Philadelphia came back to win 39-38, Smith scored 37.5 for Pitts, and Milton’s 31.7 points sat on the bench of Dan “Dan Ball” Ball.",
+      "Woodys Toy Box didn’t end up needing him, beating Team jtyurconic2 116.23 to 110.11 and collecting the final top-half scoring bonus by 6.12 points. Three consecutive wins have moved Woodys into sixth place, with 1,560 points on the season, behind only the Mudbones and the Keys. The fact that the league’s third-highest-scoring team spent most of November outside the playoff picture is worth remembering when somebody inevitably proposes a new scoring format during the offseason.",
+      "Green Egbukas & Ham can be forgiven for having a slightly different opinion of the current system. Jahmyr Gibbs rushed for 205 yards and three touchdowns on Thanksgiving, then Rhamondre Stevenson went out and scored four touchdowns against the Chargers on Sunday. Seven touchdowns and 85.7 fantasy points from two running backs helped Green produce its best score of the season, 148.18. Unfortunately, Chuba Hubbard scored 42.0 for the New York Mudbones, which won 173.94 to 148.18. Ryan is now 16-2 and has finished in the top half of league scoring every single week this season.",
+      "Hanging With Hernandez spent Thanksgiving riding Javonte Williams before climbing aboard Bucky Irving for another 28.7 on Sunday, edging the New England Keys 132.91 to 129.26. Jonathan Taylor had 179 yards from scrimmage and two touchdowns against the Giants, while Malachi Fields contributed 22.0 in Tee Higgins’ absence. The result leaves Hernandez and Brendan level at 11.5-6.5, separated by just 6.29 points on the season.",
+      "Team chrisrenna17 kept its playoff hopes alive with a 107.50 to 95.62 victory over Injured Reserve, getting 25.3 from Bijan Robinson and 17.4 from Deshaun Watson. I suspect Watson wasn’t the quarterback Renna envisioned relying on in December when he was sitting in first place in October. Injured Reserve, meanwhile, owes another $10.",
+      "With two weeks left, Woodys faces Ackerly before playing Renna in Week 14, while Green has to get through the Keys and Hanging With Hernandez. Pitts has games against Renna and Mark, meaning Hank, whose own season was effectively over before Halloween, now gets to spend December interfering with other people’s Christmas plans."
+    ],
+    "for_the_record": [
+      {
+        "text": "**Jahmyr Gibbs became the first player in NFL history to rush for 200 yards and three touchdowns on Thanksgiving.** His 205 rushing yards were also the most Chicago has ever surrendered to an individual player in a game it went on to win.",
+        "fact_ids": [
+          "gibbs-200-yards-3-tds-thanksgiving-week12"
+        ]
+      },
+      {
+        "text": "**Jacksonville has scored at least 34 points in eight consecutive games at EverBank Stadium, the longest such streak at any stadium in NFL history.** The previous record belonged to Peyton Manning’s 2012–13 Denver Broncos. Chris Rodriguez Jr. contributed three rushing touchdowns to Jacksonville’s latest installment, a 37-20 win over Tennessee.",
+        "fact_ids": [
+          "jaguars-34-points-home-streak-week12"
+        ]
+      },
+      {
+        "text": "**Jaxon Smith-Njigba is three receiving yards short of a record that has stood since 1951.** His 1,345 yards through Seattle’s first 11 games trail only Elroy “Crazylegs” Hirsch, who had 1,348 through the same number of games with the Los Angeles Rams.",
+        "fact_ids": [
+          "jsn-hirsch-11-game-yards-week12"
+        ]
+      },
+      {
+        "text": "**Giants receiver Xavier Gipson scored on a 49-yard run and a 67-yard punt return against Indianapolis.** Only four other players in NFL history have scored on a run of at least 45 yards and a punt return of at least 65 yards in the same game. Two of them, Gale Sayers and George McAfee, did it for the Bears 24 years apart. Nobody had accomplished it since Freddie Solomon in 1976.",
+        "fact_ids": [
+          "gipson-run-and-punt-return-tds-week12"
+        ]
+      }
+    ],
+    "used_body_fact_ids": [
+      "2026-w12-close-jbitterman99-brendanball03-margin",
+      "2026-w12-win-streak-jbitterman99-w7",
+      "2026-w12-low-scoring-win-jbitterman99-missed-bonus",
+      "2026-w12-blowout-hank1517-dackerly36-margin",
+      "2026-w12-losing-streak-dackerly36-l12",
+      "2026-w12-bench-dball11-milton",
+      "2026-w12-matchup-dball11-jtyurconic2-margin",
+      "2026-w12-win-streak-dball11-w3",
+      "2026-w12-playoff-entry-dball11",
+      "2026-w12-matchup-ryanog-greenie0513-margin",
+      "2026-w12-high-scoring-loss-greenie0513-top-six",
+      "2026-w12-high-ryanog-score",
+      "2026-w12-close-thebearjew44-connordolan14-margin",
+      "2026-w12-matchup-chrisrenna17-mhaanders-margin",
+      "2026-w12-low-mhaanders-score"
+    ],
+    "external_context_used": [
+      "thorpe-cardinals-thanksgiving-1928-week12",
+      "josh-johnson-cardinals-week12",
+      "mahomes-allen-buffalo-weather-week12",
+      "devito-patriots-chargers-week12",
+      "williams-odunze-game-winner-week12",
+      "milton-smith-eagles-cowboys-39-38-week12",
+      "stevenson-four-tds-week12",
+      "gibbs-200-yards-3-tds-thanksgiving-week12",
+      "jaguars-34-points-home-streak-week12",
+      "jsn-hirsch-11-game-yards-week12",
+      "gipson-run-and-punt-return-tds-week12"
+    ],
+    "team_bits_used": [
+      {
+        "team": "BrendanBall03",
+        "theme": "exhausted the quarterback market, started 40-something Josh Johnson"
+      },
+      {
+        "team": "It Hurts When I Pitts",
+        "theme": "$450 on Tommy DeVito, season high, now playing spoiler"
+      },
+      {
+        "team": "The Permanent Rebuild",
+        "theme": "finally cleared 100 and still lost by 53"
+      },
+      {
+        "team": "Woodys Toy Box",
+        "theme": "third-highest scorer spent November outside the playoff picture"
+      },
+      {
+        "team": "Injured Reserve",
+        "theme": "owes another $10"
+      }
+    ],
+    "opening_mechanism": "Jim Thorpe's 1928 Thanksgiving game for the Chicago Cardinals vs. Josh Johnson joining the Cardinals",
+    "ending_mechanism": "Hank's Pitts playing spoiler over Christmas plans"
+  }
+}
