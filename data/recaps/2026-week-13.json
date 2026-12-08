@@ -1,0 +1,113 @@
+{
+  "season": 2026,
+  "week": 13,
+  "generated_at": "2026-12-08T13:24:28.292Z",
+  "source_data_hash": "121f77e40d122dc7",
+  "prompt_versions": {
+    "research": "recap-research-v1",
+    "writer": "recap-writer-v1",
+    "editor": "recap-editor-v1"
+  },
+  "models": {
+    "research": "claude-code-session",
+    "writer": "human",
+    "editor": "claude-code-session"
+  },
+  "recap": {
+    "title": "Week 13 Recap",
+    "body": [
+      "Get the duck boats out of storage. Cancel school on Tuesday. Somebody get David Ortiz on the phone. They’re saying it’s the drunkest the streets of Boston have ever seen, Dan Ackerly.",
+      "Leicester City had Jamie Vardy, the 2004 Red Sox had David Ortiz, the 2016 Cubs had a rain delay, and The Permanent Rebuild had Sam Roush, a tight end acquired for $276 in FAAB who contributed absolutely nothing. Twelve weeks of suffering, hundreds of dollars in waiver bids and a franchise-altering trade involving Justin Jefferson have culminated in a 90.33 to 89.12 victory over Woodys Toy Box. There are generations of Ackerlys yet to be born who will hear the story of this weekend.",
+      "And spare a thought for Dan “Dan Ball” Ball, who entered Week 13 on a three-game winning streak and in possession of the final playoff spot. He leaves it with neither, owes the league $10 for finishing last in weekly scoring, and will forever be the answer to a trivia question. Of all the Sundays on which Ackerly could have discovered the joy of winning, he chose the one on which it could do the most damage.",
+      "Rome Odunze and Caleb Williams combined for 48.6 fantasy points in the historic victory, while Harrison Wallace III contributed 16.4 from Ackerly’s bench. Sam Roush, despite scoring zero, has now won more games in a Permanent Rebuild starting lineup than Justin Jefferson ever did.",
+      "Jefferson himself had a rather good weekend, recording 219 receiving yards against Carolina for 34.4 fantasy points. Unfortunately for the New York Mudbones, Ryan started Sam Darnold for 6.3 while Kedon Slovis and Bryce Young sat on his bench with 22.4 and 20.2, respectively. Team jtyurconic2 took advantage, winning 139.48 to 131.54 and finishing as the week’s highest-scoring team. The Mudbones have secured the first seed and a playoff bye, having finished in the top half of league scoring in all 13 weeks.",
+      "Elsewhere on Sunday, Scott Hanson accidentally referred to Justin Herbert as “Justin Pervert” on NFL RedZone after the Chargers quarterback threw an interception against Tampa Bay. Green Egbukas & Ham received just 7.0 from Pervert but had 27.7 from Carnell Tate, who caught six passes for 187 yards and a touchdown in Tennessee’s second win of the season. Green beat the New England Keys 125.08 to 92.10, reclaiming sixth place despite Jahmyr Gibbs leaving Detroit’s game with an injury. The Keys got 50.3 combined points from Jordan Love and Zach Charbonnet, with the other eight starters accounting for 41.8.",
+      "Brock Purdy’s wife gave birth to their second child Friday night, after which 49ers owner and also renowned pervert Jed York lent Purdy his private jet to get to New York for Sunday’s game. George Kittle spent part of his postgame press conference wondering how many other players would receive the same treatment. Purdy threw four touchdowns against the Giants, and between his 29.3 points and another 27.5 from Pat Bryant, BrendanBall03 managed to beat off a spirited challenge from Hanging With Hernandez, 136.32 to 134.75. Brendan is now tied with the Keys at 13-6.5 in the race for the second playoff bye.",
+      "Chris Renna emptied the remainder of his FAAB account this week, spending $733 on Spencer Rattler. Unlike some of this league’s more adventurous investments in backup quarterbacks, Renna’s purchase actually won him a game. Rattler contributed 14.1 points in a 96.50 to 94.45 victory over It Hurts When I Pitts, which started Michael Penix Jr. for zero while Marcus Mariota scored 19.5 on the bench. For $733, Renna bought himself another week of meaningful fantasy football.",
+      "Mark 2.0’s seven-game winning streak also came to an end against Injured Reserve, 99.96 to 97.40. Injured Reserve collected the sixth and final top-half scoring bonus without breaking 100, despite starting two players who scored zero. Seven teams failed to reach triple digits this week, and four matchups were decided by fewer than three points. Ackerly really couldn’t have picked a better weekend to start winning.",
+      "The Mudbones, Keys, Brendan and Mark have secured playoff spots, leaving Hanging With Hernandez (12-7.5), Green (11.5-8), Woodys (10.5-9) and Renna (10-9.5) competing for the remaining two. Conveniently, Hernandez plays Green, while Woodys plays Renna. Neither Dan nor Renna controls his own destiny, with Renna needing a win, a top-half finish, a Green loss outside the top half and enough points to erase a 126.36-point scoring deficit. I hope Spencer Rattler understands the terms of his $733 contract.",
+      "As for Ackerly, he finishes the regular season against the New York Mudbones. Ryan may have clinched the first seed, but he’s about to face a team that hasn’t lost a game all December."
+    ],
+    "for_the_record": [
+      {
+        "text": "**Kirk Cousins became the first quarterback in NFL history to throw for at least 350 yards in a game for two different teams in the same season.** He threw for 365 with Las Vegas in Week 4 and 382 with Minnesota on Sunday.",
+        "fact_ids": [
+          "cousins-350-two-teams-week13"
+        ]
+      },
+      {
+        "text": "**Justin Jefferson briefly broke his own Vikings single-game receiving record before unbreaking it.** He had 224 receiving yards against Carolina, surpassing his previous record of 223, before losing five yards on his final reception and finishing with 219.",
+        "fact_ids": [
+          "jefferson-record-unbroken-week13"
+        ]
+      },
+      {
+        "text": "**Kedon Slovis threw the longest touchdown pass by a quarterback making his first career start in 45 years.** His 91-yard connection with Reggie Virgil was the longest since Detroit’s Eric Hipple threw a 94-yard touchdown to Leonard Thompson in 1981.",
+        "fact_ids": [
+          "slovis-91-yard-first-start-week13"
+        ]
+      },
+      {
+        "text": "**Christian McCaffrey joined Marshall Faulk as the only players in NFL history with six seasons of at least 500 rushing yards and 500 receiving yards.** He also became the first player to record at least ten rushing touchdowns and five receiving touchdowns in three separate seasons.",
+        "fact_ids": [
+          "mccaffrey-faulk-500-500-week13"
+        ]
+      }
+    ],
+    "used_body_fact_ids": [
+      "2026-w13-close-dackerly36-dball11-margin",
+      "2026-w13-low-scoring-win-dackerly36-missed-bonus",
+      "2026-w13-playoff-exit-dball11",
+      "2026-w13-low-dball11-score",
+      "2026-w13-lineup-ryanog-young",
+      "2026-w13-bench-ryanog-slovis",
+      "2026-w13-matchup-jtyurconic2-ryanog-margin",
+      "2026-w13-high-jtyurconic2-score",
+      "2026-w13-high-scoring-loss-ryanog-top-six",
+      "2026-w13-matchup-greenie0513-connordolan14-margin",
+      "2026-w13-playoff-entry-greenie0513",
+      "2026-w13-close-brendanball03-thebearjew44-margin",
+      "2026-w13-high-scoring-loss-thebearjew44-top-six",
+      "2026-w13-close-chrisrenna17-hank1517-margin",
+      "2026-w13-low-scoring-win-chrisrenna17-missed-bonus",
+      "2026-w13-close-mhaanders-jbitterman99-margin"
+    ],
+    "external_context_used": [
+      "duck-boats-boston-celebration-week13",
+      "underdog-champions-vardy-ortiz-cubs-week13",
+      "jefferson-219-yards-carolina-week13",
+      "hanson-herbert-redzone-week13",
+      "carnell-tate-187-yards-week13",
+      "gibbs-injury-week13",
+      "purdy-york-jet-week13",
+      "cousins-350-two-teams-week13",
+      "jefferson-record-unbroken-week13",
+      "slovis-91-yard-first-start-week13",
+      "mccaffrey-faulk-500-500-week13"
+    ],
+    "team_bits_used": [
+      {
+        "team": "The Permanent Rebuild",
+        "theme": "first win of the season, Boston championship-parade treatment"
+      },
+      {
+        "team": "Woodys Toy Box",
+        "theme": "lost to Ackerly, dropped out of the playoff spot, paid the $10"
+      },
+      {
+        "team": "New York Mudbones",
+        "theme": "clinched the bye, benched both backup QBs for Darnold"
+      },
+      {
+        "team": "chrisrenna17",
+        "theme": "$733 on Spencer Rattler bought another meaningful week"
+      },
+      {
+        "team": "It Hurts When I Pitts",
+        "theme": "started Penix for zero with Mariota on the bench"
+      }
+    ],
+    "opening_mechanism": "Boston championship-parade send-up for Ackerly's first win",
+    "ending_mechanism": "Ackerly undefeated in December heading into the Mudbones game"
+  }
+}
