@@ -602,3 +602,57 @@ tr.playoff-line td { border-bottom:2px solid var(--accent-line); }
   .sp-odds-row { grid-template-columns:88px minmax(0,1fr) 34px 40px 42px; }
   .sp-odds .sp-team .ava { display:none; }
 }
+
+/* rookie draft order inside a recap */
+.dr { margin:4px 0 18px; padding-bottom:16px; border-bottom:1px solid var(--hair); }
+.dr .ftr-title, .pb .ftr-title { margin-top:0; }
+.dr-rule { font-size:12.5px; line-height:1.5; color:var(--muted); margin:0 0 3px; }
+.dr .tbl-wrap { margin-top:10px; box-shadow:none; }
+.dr-tbl thead th, .dr-tbl tbody td { padding:8px 10px; }
+.dr-tbl td.dr-pick { color:var(--muted); font-weight:600; width:44px; }
+.dr-team { display:flex; align-items:center; gap:8px; min-width:0; font-weight:600; color:var(--ink); }
+.dr-team .ava { flex:none; }
+.dr-nm { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+@media (max-width:560px){
+  .dr-tbl thead th, .dr-tbl tbody td { padding:8px 6px; font-size:12.5px; }
+  .dr-tbl thead th:first-child, .dr-tbl tbody td:first-child { padding-left:10px; }
+  .dr-tbl thead th:last-child, .dr-tbl tbody td:last-child { padding-right:10px; }
+  .dr-tbl td.l:nth-child(2) { width:100%; max-width:0; }
+}
+.recap-cols > * { min-width:0; }
+
+/* playoff bracket inside a recap: quarterfinals -> semifinals -> final with
+   connector wires; rows are 34px so the wires (drawn on the same grid) line up */
+.pb { margin:4px 0 18px; }
+.pbx { display:grid; grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,.85fr);
+  grid-template-rows:auto 34px 34px 10px 34px 34px; }
+.pbx-h { display:flex; justify-content:space-between; align-items:baseline; gap:6px; padding:0 2px 6px; min-width:0; }
+.pbx-wk { font-size:11px; color:var(--faint); white-space:nowrap; }
+.pbx-box { background:var(--surface-2); border:1px solid var(--hair); border-radius:var(--r-sm); display:grid; grid-template-rows:1fr 1fr; overflow:hidden; min-width:0; }
+.pbx-box.qf1, .pbx-box.sf1 { grid-row:2 / 4; }
+.pbx-box.qf2, .pbx-box.sf2 { grid-row:5 / 7; }
+.pbx-box.qf1, .pbx-box.qf2 { grid-column:1; }
+.pbx-box.sf1, .pbx-box.sf2 { grid-column:3; }
+.pbx-box.fin { grid-column:5; grid-row:3 / 6; align-self:center; height:68px; border-color:var(--accent-line); }
+.pbx-wire { grid-row:2 / 7; min-width:0; }
+.pbx-wire.w1 { grid-column:2; } .pbx-wire.w2 { grid-column:4; }
+.pbx-wire svg { display:block; width:100%; height:100%; overflow:visible; }
+.pbx-wire path { fill:none; stroke:var(--hair-strong); stroke-width:1.5; }
+.pbx-t { display:flex; align-items:center; gap:7px; min-width:0; padding:0 9px; font-size:13px; font-weight:600; color:var(--ink); }
+.pbx-t + .pbx-t { border-top:1px solid var(--hair); }
+.pbx-t .ava { flex:none; }
+.pbx-seed { flex:none; width:10px; text-align:center; font-size:11px; font-weight:700; color:var(--muted); font-variant-numeric:tabular-nums; }
+.pbx-nm { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pbx-t.open { color:var(--muted); font-weight:500; font-size:12px; }
+.pb-note { margin-top:10px; }
+@media (max-width:560px){
+  .pbx { grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,.5fr); }
+  .pbx-t { gap:5px; padding:0 6px; font-size:12px; }
+  .pbx-t .ava { width:16px !important; height:16px !important; }
+  .pbx-seed { width:8px; font-size:10px; }
+  .pbx-t.open { font-size:11px; }
+  .pbx-h { padding:0 1px 6px; }
+  .pbx-h .pbx-wk { display:none; }
+}
+@media (max-width:380px){ .pbx-t .ava { display:none; } }
+}

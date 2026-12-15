@@ -104,6 +104,155 @@
         "string",
         "null"
       ]
+    },
+    "draft_order": {
+      "description": "Optional, hand-supplied: the finalized rookie draft order, published with the last regular-season recap.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "rules",
+        "rows"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "pick",
+              "roster_id",
+              "pf",
+              "max_pf"
+            ],
+            "properties": {
+              "pick": {
+                "type": "string",
+                "minLength": 1
+              },
+              "roster_id": {
+                "type": "integer"
+              },
+              "pf": {
+                "type": "number"
+              },
+              "max_pf": {
+                "type": "number"
+              },
+              "playoff": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "playoff_bracket": {
+      "description": "Optional, hand-supplied: the playoff bracket as seeded at the end of the regular season, published with the last regular-season recap.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "rounds"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string"
+        },
+        "rounds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "week",
+              "games"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "week": {
+                "type": "integer"
+              },
+              "games": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "a",
+                    "b"
+                  ],
+                  "properties": {
+                    "a": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "seed": {
+                          "type": "integer"
+                        },
+                        "roster_id": {
+                          "type": "integer"
+                        },
+                        "label": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "short": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    "b": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "seed": {
+                          "type": "integer"
+                        },
+                        "roster_id": {
+                          "type": "integer"
+                        },
+                        "label": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "short": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

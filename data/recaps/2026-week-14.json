@@ -1,7 +1,7 @@
 {
   "season": 2026,
   "week": 14,
-  "generated_at": "2026-12-15T07:10:04.492Z",
+  "generated_at": "2026-12-15T07:27:04.716Z",
   "source_data_hash": "28bc2aedfe233862",
   "prompt_versions": {
     "research": "recap-research-v1",
@@ -103,6 +103,177 @@
       }
     ],
     "opening_mechanism": "Vikings quarterbacks skipping J.J. McCarthy for karaoke, Darnold vs. McCarthy reunion",
-    "ending_mechanism": "Karaoke invite for Dan Ackerly if Green wins the title"
+    "ending_mechanism": "Karaoke invite for Dan Ackerly if Green wins the title",
+    "playoff_bracket": {
+      "title": "Playoff bracket",
+      "note": "Teams are reseeded after each round, with the highest remaining seed playing the lowest.",
+      "rounds": [
+        {
+          "name": "Quarterfinals",
+          "week": 15,
+          "games": [
+            {
+              "a": {
+                "seed": 3,
+                "roster_id": 12,
+                "short": "Brendan"
+              },
+              "b": {
+                "seed": 6,
+                "roster_id": 3,
+                "short": "Egbukas"
+              }
+            },
+            {
+              "a": {
+                "seed": 4,
+                "roster_id": 4,
+                "short": "Hernandez"
+              },
+              "b": {
+                "seed": 5,
+                "roster_id": 11,
+                "short": "Mark 2.0"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Semifinals",
+          "week": 16,
+          "games": [
+            {
+              "a": {
+                "seed": 1,
+                "roster_id": 7,
+                "short": "Mudbones"
+              },
+              "b": {
+                "label": "Lowest seed"
+              }
+            },
+            {
+              "a": {
+                "seed": 2,
+                "roster_id": 8,
+                "short": "Keys"
+              },
+              "b": {
+                "label": "Other winner"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Championship",
+          "week": 17,
+          "games": [
+            {
+              "a": {
+                "label": "Semi winner",
+                "short": "Winner"
+              },
+              "b": {
+                "label": "Semi winner",
+                "short": "Winner"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "draft_order": {
+      "title": "2027 Rookie Draft order",
+      "rules": [
+        "Picks 1–6: Non-playoff teams, ordered by regular-season Max PF, lowest to highest.",
+        "Picks 7–12: Playoff teams, ordered by reverse regular-season playoff seeding."
+      ],
+      "rows": [
+        {
+          "pick": "1.01",
+          "roster_id": 1,
+          "pf": 1119.44,
+          "max_pf": 1429.03,
+          "playoff": false
+        },
+        {
+          "pick": "1.02",
+          "roster_id": 5,
+          "pf": 1425.27,
+          "max_pf": 1677.27,
+          "playoff": false
+        },
+        {
+          "pick": "1.03",
+          "roster_id": 10,
+          "pf": 1583.79,
+          "max_pf": 1834.08,
+          "playoff": false
+        },
+        {
+          "pick": "1.04",
+          "roster_id": 2,
+          "pf": 1399.2,
+          "max_pf": 1861.24,
+          "playoff": false
+        },
+        {
+          "pick": "1.05",
+          "roster_id": 9,
+          "pf": 1672.18,
+          "max_pf": 1995.21,
+          "playoff": false
+        },
+        {
+          "pick": "1.06",
+          "roster_id": 6,
+          "pf": 1764.56,
+          "max_pf": 2117.26,
+          "playoff": false
+        },
+        {
+          "pick": "1.07",
+          "roster_id": 3,
+          "pf": 1689.32,
+          "max_pf": 1931.02,
+          "playoff": true
+        },
+        {
+          "pick": "1.08",
+          "roster_id": 11,
+          "pf": 1603.41,
+          "max_pf": 1851.22,
+          "playoff": true
+        },
+        {
+          "pick": "1.09",
+          "roster_id": 4,
+          "pf": 1733.03,
+          "max_pf": 2043.08,
+          "playoff": true
+        },
+        {
+          "pick": "1.10",
+          "roster_id": 12,
+          "pf": 1756.99,
+          "max_pf": 1982.64,
+          "playoff": true
+        },
+        {
+          "pick": "1.11",
+          "roster_id": 8,
+          "pf": 1915.87,
+          "max_pf": 2093.39,
+          "playoff": true
+        },
+        {
+          "pick": "1.12",
+          "roster_id": 7,
+          "pf": 2202.72,
+          "max_pf": 2477.78,
+          "playoff": true
+        }
+      ]
+    }
   }
 }

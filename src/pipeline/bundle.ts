@@ -7,6 +7,7 @@ import { computeWeeklyResults, computeStandings } from "../core/standings.js";
 import { powerAt, toTeamWeeks } from "../core/powerAtWeek.js";
 import { computeRecaps, WeekRecap } from "../core/recap.js";
 import { loadSeasonRecaps } from "../core/recapStore.js";
+import { BracketSide } from "../core/recapSchema.js";
 import { loadSeasonSpecialEditions } from "../core/specialEdition.js";
 import { MatchRow } from "../core/history.js";
 import { round } from "../core/stats.js";
@@ -20,6 +21,9 @@ export interface BundleTeam {
   teamName: string;
   avatar: string | null;
 }
+
+const bracketSide = (s: BracketSide) =>
+  ({ seed: s.seed ?? null, rosterId: s.roster_id ?? null, label: s.label ?? null, short: s.short ?? null });
 
 /**
  * Add publishable article fields while keeping generation metadata private. A
@@ -43,6 +47,26 @@ export function attachArticles(
           title: article.title,
           body: article.body,
           forTheRecord: article.for_the_record.map((item) => item.text),
+          ...(article.playoff_bracket && {
+            playoffBracket: {
+              title: article.playoff_bracket.title,
+              note: article.playoff_bracket.note ?? null,
+              rounds: article.playoff_bracket.rounds.map((round) => ({
+                name: round.name,
+                week: round.week,
+                games: round.games.map((g) => ({ a: bracketSide(g.a), b: bracketSide(g.b) })),
+              })),
+            },
+          }),
+          ...(article.draft_order && {
+            draftOrder: {
+              title: article.draft_order.title,
+              rules: article.draft_order.rules,
+              rows: article.draft_order.rows.map((r) => ({
+                pick: r.pick, rosterId: r.roster_id, pf: r.pf, maxPF: r.max_pf, playoff: !!r.playoff,
+              })),
+            },
+          }),
         },
       }),
       ...(special && {

@@ -29,7 +29,26 @@ export interface RecapArticle {
   team_bits_used: { team: string; theme: string }[];
   opening_mechanism?: string | null;
   ending_mechanism?: string | null;
+  /** Hand-supplied playoff bracket as seeded at the end of the regular season. */
+  playoff_bracket?: {
+    title: string;
+    note?: string;
+    rounds: {
+      name: string;
+      week: number;
+      games: { a: BracketSide; b: BracketSide }[];
+    }[];
+  };
+  /** Hand-supplied rookie draft order, published with the last regular-season recap. */
+  draft_order?: {
+    title: string;
+    rules: string[];
+    rows: { pick: string; roster_id: number; pf: number; max_pf: number; playoff?: boolean }[];
+  };
 }
+
+/** A bracket slot: a seeded team, or a placeholder label ("Lowest remaining seed"). */
+export interface BracketSide { seed?: number; roster_id?: number; label?: string; short?: string; }
 
 /** The persisted envelope, matching persisted-recap-schema.json. */
 export interface PersistedRecap {

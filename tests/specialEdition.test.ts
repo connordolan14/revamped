@@ -6,6 +6,7 @@ import {
   SPECIAL_DIR, specialEditionIssues, loadSeasonSpecialEditions, specialPath,
 } from "../src/core/specialEdition.js";
 import { attachArticles } from "../src/pipeline/bundle.js";
+import { saveRecap } from "../src/core/recapStore.js";
 import { WeekRecap } from "../src/core/recap.js";
 
 let root: string;
@@ -68,5 +69,33 @@ describe("committed special editions", () => {
     for (const id of teamIds) expect(id >= 1 && id <= 12, `roster id ${id}`).toBe(true);
     for (const p of players) expect(p.pid && p.name, JSON.stringify(p)).toBeTruthy();
     expect(JSON.stringify(doc)).not.toContain("—");
+  });
+});
+
+describe("recap bracket and draft order", () => {
+  it("passes a published bracket and draft order through to the bundle", () => {
+    saveRecap({
+      season: 2026, week: 14, generated_at: "2026-12-15T00:00:00.000Z", source_data_hash: "x",
+      prompt_versions: { research: "r", writer: "w", editor: "e" }, models: { research: "r", writer: "human", editor: "e" },
+      recap: {
+        title: "Week 14 Recap", body: ["Done."], for_the_record: [], used_body_fact_ids: [], external_context_used: [], team_bits_used: [],
+        playoff_bracket: { title: "Playoff bracket", rounds: [
+          { name: "Semifinals", week: 16, games: [{ a: { seed: 1, roster_id: 7 }, b: { label: "Lowest-seeded winner" } }] },
+        ] },
+        draft_order: { title: "2027 Rookie Draft order", rules: ["Picks 1–6: non-playoff teams."], rows: [
+          { pick: "1.01", roster_id: 1, pf: 1119.44, max_pf: 1429.03 },
+          { pick: "1.07", roster_id: 3, pf: 1689.32, max_pf: 1931.02, playoff: true },
+        ] },
+      },
+    }, root);
+    const [r] = attachArticles("2026", [recap(14)], root) as any[];
+    expect(r.article.playoffBracket.rounds[0].games[0]).toEqual({
+      a: { seed: 1, rosterId: 7, label: null, short: null },
+      b: { seed: null, rosterId: null, label: "Lowest-seeded winner", short: null },
+    });
+    expect(r.article.draftOrder.rows).toEqual([
+      { pick: "1.01", rosterId: 1, pf: 1119.44, maxPF: 1429.03, playoff: false },
+      { pick: "1.07", rosterId: 3, pf: 1689.32, maxPF: 1931.02, playoff: true },
+    ]);
   });
 });

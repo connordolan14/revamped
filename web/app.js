@@ -148,6 +148,8 @@ function pageHome() {
     const write = h("div", { class: "card pad" });
     if (r.article) {
       write.append(h("div", { style: "font-weight:700;font-size:16px;margin-bottom:10px;letter-spacing:-.01em" }, r.article.title));
+      if (r.article.playoffBracket) write.append(playoffBracket(r.article.playoffBracket));
+      if (r.article.draftOrder) write.append(draftOrderTable(r.article.draftOrder));
       const lines = h("div", { class: "recap-lines" });
       r.article.body.forEach((p) => lines.append(h("p", { html: mdInline(p) })));
       write.append(lines);
@@ -174,6 +176,56 @@ function pageHome() {
   const activity = recentActivity();
   if (activity) wrap.append(activity);
   return wrap;
+}
+
+/* Playoff bracket as seeded at the end of the regular season, shown at the top
+   of the last regular-season recap. Expects the six-team shape: two
+   quarterfinals, two semifinals against the byes, one final. Teams are
+   reseeded after the quarterfinals, so both winners feed one connector that
+   splits to the two open semifinal slots. Phones show the short names. */
+function playoffBracket(d) {
+  const team = (s) => {
+    if (s.rosterId == null) return h("div", { class: "pbx-t open" }, h("span", { class: "pbx-nm" }, dual(s.label, s.short)));
+    return h("div", { class: "pbx-t" },
+      h("span", { class: "pbx-seed" }, s.seed),
+      avatar(TByR.get(s.rosterId)?.avatar, nameOf(s.rosterId), 18),
+      h("span", { class: "pbx-nm" }, dual(nameOf(s.rosterId), s.short)));
+  };
+  const box = (g, cls) => h("div", { class: "pbx-box " + cls }, team(g.a), team(g.b));
+  // Connector paths in a 0–24 × 0–146 box that matches the four team rows
+  // (34px each) and the 10px gap between the two games.
+  const wire = (cls, path) => h("div", { class: "pbx-wire " + cls, html:
+    `<svg viewBox="0 0 24 146" preserveAspectRatio="none" aria-hidden="true"><path d="${path}" vector-effect="non-scaling-stroke"/></svg>` });
+  const [qf, sf, fin] = d.rounds;
+  const head = (round, col, short) => h("div", { class: "pbx-h", style: `grid-column:${col}` },
+    h("span", { class: "mini-title" }, dual(round.name, short)), h("span", { class: "pbx-wk" }, dual("Week " + round.week, "Wk " + round.week)));
+  return h("div", { class: "pb" },
+    h("div", { class: "ftr-title" }, d.title),
+    h("div", { class: "pbx", role: "img", "aria-label": d.rounds.map((r) => r.name + ": " + r.games.map((g) => [g.a, g.b].map((s) => s.rosterId != null ? `${s.seed} ${nameOf(s.rosterId)}` : s.label).join(" vs ")).join("; ")).join(". ") },
+      head(qf, 1, "QF"), head(sf, 3, "Semis"), head(fin, 5, "Final"),
+      box(qf.games[0], "qf1"), box(qf.games[1], "qf2"),
+      wire("w1", "M0 34 H12 M0 112 H12 M12 34 V129 M12 51 H24 M12 129 H24"),
+      box(sf.games[0], "sf1"), box(sf.games[1], "sf2"),
+      wire("w2", "M0 34 H12 M0 112 H12 M12 34 V112 M12 73 H24"),
+      box(fin.games[0], "fin")),
+    d.note ? h("div", { class: "dr-rule pb-note" }, d.note) : null);
+}
+
+/* Rookie draft order, shown at the top of the last regular-season recap. A
+   line separates the non-playoff picks from the playoff teams' picks. */
+function draftOrderTable(d) {
+  const rows = d.rows.map((row, i) => {
+    const nextIsPlayoff = d.rows[i + 1]?.playoff && !row.playoff;
+    return h("tr", { class: nextIsPlayoff ? "playoff-line" : null },
+      h("td", { class: "l dr-pick" }, row.pick),
+      h("td", { class: "l" }, h("span", { class: "dr-team" }, avatar(TByR.get(row.rosterId)?.avatar, nameOf(row.rosterId), 20), h("span", { class: "dr-nm" }, nameOf(row.rosterId)))),
+      h("td", {}, fmt(row.pf, 2)),
+      h("td", {}, fmt(row.maxPF, 2)));
+  });
+  return h("div", { class: "dr" },
+    h("div", { class: "ftr-title" }, d.title),
+    d.rules.map((t) => h("div", { class: "dr-rule", html: mdInline(t) })),
+    table([{ t: "Pick", l: true }, { t: dual("Original owner", "Owner"), l: true }, { t: "PF" }, { t: "Max PF" }], rows, { cls: "dr-tbl" }));
 }
 
 /* ---------- special edition: a report that takes a week's recap slot ----------
