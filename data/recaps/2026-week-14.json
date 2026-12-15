@@ -1,0 +1,108 @@
+{
+  "season": 2026,
+  "week": 14,
+  "generated_at": "2026-12-15T07:10:04.492Z",
+  "source_data_hash": "28bc2aedfe233862",
+  "prompt_versions": {
+    "research": "recap-research-v1",
+    "writer": "recap-writer-v1",
+    "editor": "recap-editor-v1"
+  },
+  "models": {
+    "research": "claude-code-session",
+    "writer": "human",
+    "editor": "claude-code-session"
+  },
+  "recap": {
+    "title": "Week 14 Recap",
+    "body": [
+      "There’s an unwritten rule in the NFL that rookies pick up the check at team dinners, but according to a story published in The Athletic last week, the Minnesota Vikings quarterbacks took some liberties with that arrangement. After J.J. McCarthy paid for their end-of-season dinner in 2024, the other quarterbacks, including Sam Darnold, went to a karaoke bar without him. The two reunited in Seattle on Sunday, where Darnold threw five touchdowns in a 38-10 win over the Giants and the Seahawks mascot taunted McCarthy with a sign inviting him to karaoke. Two years later and McCarthy is still getting shit for buying his coworkers dinner.",
+      "Darnold contributed 29.4 fantasy points to the New York Mudbones, who also had 38.6 from Jaxon Smith-Njigba and 38.5 from Chuba Hubbard. The three combined for 106.5 points, enough to beat three teams this week. The Permanent Rebuild didn’t invite McCarthy to its starting lineup either, electing to start Fernando Mendoza instead, and lost 196.76 to 91.42.",
+      "The New York Mudbones saved their best performance for the one week in which they had absolutely nothing to play for, breaking the league’s single-week scoring record and completing the regular season with a top-half finish in all fourteen weeks. Their 2,202.72 points were nearly twice the season total of The Permanent Rebuild.",
+      "The more interesting mathematics can be found in eighth place, where Woodys Toy Box finishes with 1,764.56 points, the third-most in the league. Had the franchise scored an additional 1.22 points against The Permanent Rebuild last week, it would be preparing for a playoff game. For anybody interested in putting that number into football terms, we’re talking about one reception for three yards. An entire offseason of roster construction, fourteen weeks of football and a playoff berth separated by the kind of play that gets called on third-and-18 when the offensive coordinator has given up.",
+      "Chris Renna at least got his money’s worth out of Spencer Rattler, who threw for 327 yards against Carolina and accounted for four touchdowns in the Saints’ 52-35 loss. The $733 waiver acquisition supplied 32.9 points as Team chrisrenna17 beat Woodys Toy Box 127.67 to 115.02. Despite winning its final three matchups and finishing with nine head-to-head victories, as many as the second-seeded New England Keys, Team chrisrenna17 misses the playoffs on points for.",
+      "The sixth seed instead belongs to Green Egbukas & Ham, which managed to get in after taking almost the full length of Hanging With Hernandez, losing 107.48 to 106.84. Both teams qualified, although the absence of Jahmyr Gibbs will be a much bigger problem next weekend when Green Egbukas & Ham can no longer rely on other teams losing.",
+      "There was also some entertainment in the NFL’s early window when a communications outage affected coaching headsets across the league, forcing several teams to resort to hand signals. The Kansas City Chiefs lost to Cincinnati 30-20, Patrick Mahomes contributed 15.9 points to Mark 2.0, and I would be interested to know whether Mark 2.0 experienced a similar communications outage when setting its lineup. Kyren Williams, Keon Coleman, Rashee Rice and Audric Estime combined for 10.3 points in an 86.01 to 96.88 loss to It Hurts When I Pitts. Mark 2.0 owes the final $10 of the regular season.",
+      "Baker Mayfield had better luck against Baltimore, throwing a touchdown to Cade Otton on fourth down as time expired to win 33-32. Injured Reserve got 28.2 from Mayfield and another 46.7 from Chris Olave and Drake London, beating BrendanBall03 130.64 to 123.58. The result left the New England Keys needing just a head-to-head victory to secure the second playoff bye, which they accomplished against Team jtyurconic2 despite Josh Allen and James Cook combining for 61.3 points. The New England Keys won 164.56 to 135.23, and BrendanBall03 will have to play next weekend.",
+      "The quarterfinals give us BrendanBall03 against Green Egbukas & Ham and Hanging With Hernandez against Mark 2.0, while the New York Mudbones and New England Keys get a week off.",
+      "As for The Permanent Rebuild, one victory in fourteen weeks was enough to keep the league’s third-highest-scoring team out of the playoffs and put Green Egbukas & Ham in them. If Green Egbukas & Ham goes on to win the championship, I hope somebody has the decency to invite Dan Ackerly to karaoke."
+    ],
+    "for_the_record": [
+      {
+        "text": "**Chuba Hubbard and Bryce Young accomplished something no pair of teammates had done in NFL history.** Young passed for 312 yards and four touchdowns while Hubbard rushed for 174 yards and three touchdowns against New Orleans. The New York Mudbones owned both players and left Young’s 28.2 fantasy points on the bench.",
+        "fact_ids": [
+          "hubbard-young-teammates-week14"
+        ]
+      },
+      {
+        "text": "**Derrick Henry became the first running back in NFL history to record nine consecutive seasons with at least 1,000 scrimmage yards and ten touchdowns.** Jerry Rice is the only other player to sustain that production for nine straight seasons, having done it for ten between 1986 and 1995.",
+        "fact_ids": [
+          "henry-nine-seasons-week14"
+        ]
+      },
+      {
+        "text": "**Bo Nix has already surpassed Matt Ryan’s record for game-winning drives within a quarterback’s first four NFL seasons.** His seventeenth came against the Jets on Sunday. Nix is still in his third season, and Denver has now won seventeen consecutive one-score games.",
+        "fact_ids": [
+          "nix-game-winning-drives-week14"
+        ]
+      },
+      {
+        "text": "**Caleb Williams attempted to throw the football out of bounds against Miami and ended up with a 58-yard touchdown pass.** The ball was deflected twice before Luther Burden III wrestled it away from Dolphins cornerback Jaylin Simpson. Both Williams and Burden started for The Permanent Rebuild, making this one of the few occasions this season in which throwing something away actually benefited the franchise.",
+        "fact_ids": [
+          "williams-burden-deflected-td-week14"
+        ]
+      }
+    ],
+    "used_body_fact_ids": [
+      "2026-w14-blowout-ryanog-dackerly36-margin",
+      "2026-w14-league-record-ryanog-highest-week",
+      "2026-w14-high-ryanog-score",
+      "2026-w14-matchup-chrisrenna17-dball11-margin",
+      "2026-w14-win-streak-chrisrenna17-w3",
+      "2026-w14-close-thebearjew44-greenie0513-margin",
+      "2026-w14-low-scoring-win-thebearjew44-missed-bonus",
+      "2026-w14-matchup-hank1517-jbitterman99-margin",
+      "2026-w14-low-scoring-win-hank1517-missed-bonus",
+      "2026-w14-low-jbitterman99-score",
+      "2026-w14-matchup-mhaanders-brendanball03-margin",
+      "2026-w14-high-scoring-loss-brendanball03-top-six",
+      "2026-w14-matchup-connordolan14-jtyurconic2-margin",
+      "2026-w14-high-scoring-loss-jtyurconic2-top-six"
+    ],
+    "external_context_used": [
+      "vikings-qb-karaoke-athletic-week14",
+      "darnold-five-tds-giants-week14",
+      "rattler-four-tds-saints-week14",
+      "headset-outage-chiefs-bengals-week14",
+      "mayfield-otton-walkoff-week14",
+      "hubbard-young-teammates-week14",
+      "henry-nine-seasons-week14",
+      "nix-game-winning-drives-week14",
+      "williams-burden-deflected-td-week14"
+    ],
+    "team_bits_used": [
+      {
+        "team": "New York Mudbones",
+        "theme": "record score with nothing to play for, top half all fourteen weeks"
+      },
+      {
+        "team": "Woodys Toy Box",
+        "theme": "third-most points, missed the playoffs by 1.22"
+      },
+      {
+        "team": "chrisrenna17",
+        "theme": "$733 Rattler paid off, out on points for"
+      },
+      {
+        "team": "Mark 2.0",
+        "theme": "lineup communications outage, final $10"
+      },
+      {
+        "team": "The Permanent Rebuild",
+        "theme": "one win decided the playoff field; karaoke invite"
+      }
+    ],
+    "opening_mechanism": "Vikings quarterbacks skipping J.J. McCarthy for karaoke, Darnold vs. McCarthy reunion",
+    "ending_mechanism": "Karaoke invite for Dan Ackerly if Green wins the title"
+  }
+}
