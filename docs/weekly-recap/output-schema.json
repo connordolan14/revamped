@@ -223,6 +223,12 @@
                         "short": {
                           "type": "string",
                           "minLength": 1
+                        },
+                        "points": {
+                          "type": "number"
+                        },
+                        "won": {
+                          "type": "boolean"
                         }
                       }
                     },
@@ -243,6 +249,12 @@
                         "short": {
                           "type": "string",
                           "minLength": 1
+                        },
+                        "points": {
+                          "type": "number"
+                        },
+                        "won": {
+                          "type": "boolean"
                         }
                       }
                     }

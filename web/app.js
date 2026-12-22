@@ -85,10 +85,11 @@ function matchupsCard(r) {
   r.games.forEach((g) => {
     const aWin = g.w === g.a, bWin = g.w === g.b;
     mcard.append(h("div", { class: "wk-match" },
+      g.label ? h("div", { class: "wk-match-label" }, g.label) : null,
       h("div", { class: "wk-match-side" + (aWin ? "" : " lose") }, avatar(TByR.get(g.a)?.avatar, nameOf(g.a), 26), h("span", { class: "wk-match-name" }, nameOf(g.a)), top6.has(g.a) ? h("span", { class: "dot6", title: "Top-6 bonus" }) : null, h("span", { class: "wk-match-pts" }, fmt(g.aP, 1))),
       h("div", { class: "wk-match-side" + (bWin ? "" : " lose") }, avatar(TByR.get(g.b)?.avatar, nameOf(g.b), 26), h("span", { class: "wk-match-name" }, nameOf(g.b)), top6.has(g.b) ? h("span", { class: "dot6", title: "Top-6 bonus" }) : null, h("span", { class: "wk-match-pts" }, fmt(g.bP, 1)))));
   });
-  mcard.append(h("div", { class: "wk-match-legend" }, h("span", { class: "dot6" }), " = top-6 in weekly scoring"));
+  if (r.topSix.length) mcard.append(h("div", { class: "wk-match-legend" }, h("span", { class: "dot6" }), " = top-6 in weekly scoring"));
   return mcard;
 }
 function pageHome() {
@@ -179,17 +180,17 @@ function pageHome() {
 }
 
 /* Playoff bracket as seeded at the end of the regular season, shown at the top
-   of the last regular-season recap. Expects the six-team shape: two
-   quarterfinals, two semifinals against the byes, one final. Teams are
-   reseeded after the quarterfinals, so both winners feed one connector that
-   splits to the two open semifinal slots. Phones show the short names. */
+   of the last regular-season recap and updated with results in later weeks.
+   Expects the six-team shape: two quarterfinals, two semifinals against the
+   byes, one final. Phones show the short names. */
 function playoffBracket(d) {
   const team = (s) => {
     if (s.rosterId == null) return h("div", { class: "pbx-t open" }, h("span", { class: "pbx-nm" }, dual(s.label, s.short)));
-    return h("div", { class: "pbx-t" },
+    return h("div", { class: "pbx-t" + (s.won === true ? " won" : s.won === false ? " lost" : "") },
       h("span", { class: "pbx-seed" }, s.seed),
       avatar(TByR.get(s.rosterId)?.avatar, nameOf(s.rosterId), 18),
-      h("span", { class: "pbx-nm" }, dual(nameOf(s.rosterId), s.short)));
+      h("span", { class: "pbx-nm" }, dual(nameOf(s.rosterId), s.short)),
+      s.points != null ? h("span", { class: "pbx-pts" }, fmt(s.points, 2)) : null);
   };
   const box = (g, cls) => h("div", { class: "pbx-box " + cls }, team(g.a), team(g.b));
   // Connector paths in a 0–24 × 0–146 box that matches the four team rows
@@ -197,14 +198,24 @@ function playoffBracket(d) {
   const wire = (cls, path) => h("div", { class: "pbx-wire " + cls, html:
     `<svg viewBox="0 0 24 146" preserveAspectRatio="none" aria-hidden="true"><path d="${path}" vector-effect="non-scaling-stroke"/></svg>` });
   const [qf, sf, fin] = d.rounds;
+  // Once the quarterfinals are decided, draw each winner straight to the
+  // semifinal slot it was reseeded into; until then, both feed one connector.
+  const QF_Y = [34, 112], SLOT_Y = [51, 129];
+  const winnerOf = (g) => [g.a, g.b].find((x) => x.won)?.rosterId;
+  const routes = sf.games.map((g, j) => {
+    const i = qf.games.findIndex((q) => winnerOf(q) != null && winnerOf(q) === g.b.rosterId);
+    return i < 0 ? null : `M0 ${QF_Y[i]} H12 V${SLOT_Y[j]} H24`;
+  });
+  const qfWire = routes.every(Boolean) ? routes.join(" ") : "M0 34 H12 M0 112 H12 M12 34 V129 M12 51 H24 M12 129 H24";
+  const scored = d.rounds.some((r) => r.games.some((g) => g.a.points != null || g.b.points != null));
   const head = (round, col, short) => h("div", { class: "pbx-h", style: `grid-column:${col}` },
     h("span", { class: "mini-title" }, dual(round.name, short)), h("span", { class: "pbx-wk" }, dual("Week " + round.week, "Wk " + round.week)));
   return h("div", { class: "pb" },
     h("div", { class: "ftr-title" }, d.title),
-    h("div", { class: "pbx", role: "img", "aria-label": d.rounds.map((r) => r.name + ": " + r.games.map((g) => [g.a, g.b].map((s) => s.rosterId != null ? `${s.seed} ${nameOf(s.rosterId)}` : s.label).join(" vs ")).join("; ")).join(". ") },
+    h("div", { class: "pbx" + (scored ? " scored" : ""), role: "img", "aria-label": d.rounds.map((r) => r.name + ": " + r.games.map((g) => [g.a, g.b].map((s) => s.rosterId != null ? `${s.seed} ${nameOf(s.rosterId)}` : s.label).join(" vs ")).join("; ")).join(". ") },
       head(qf, 1, "QF"), head(sf, 3, "Semis"), head(fin, 5, "Final"),
       box(qf.games[0], "qf1"), box(qf.games[1], "qf2"),
-      wire("w1", "M0 34 H12 M0 112 H12 M12 34 V129 M12 51 H24 M12 129 H24"),
+      wire("w1", qfWire),
       box(sf.games[0], "sf1"), box(sf.games[1], "sf2"),
       wire("w2", "M0 34 H12 M0 112 H12 M12 34 V112 M12 73 H24"),
       box(fin.games[0], "fin")),

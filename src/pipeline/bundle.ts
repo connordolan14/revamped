@@ -23,7 +23,10 @@ export interface BundleTeam {
 }
 
 const bracketSide = (s: BracketSide) =>
-  ({ seed: s.seed ?? null, rosterId: s.roster_id ?? null, label: s.label ?? null, short: s.short ?? null });
+  ({
+    seed: s.seed ?? null, rosterId: s.roster_id ?? null, label: s.label ?? null, short: s.short ?? null,
+    points: s.points ?? null, won: s.won ?? null,
+  });
 
 /**
  * Add publishable article fields while keeping generation metadata private. A
@@ -191,6 +194,30 @@ export function weeklyMatrix(rowsByWeek: Record<string, MatchRow[]>, teams: Bund
   });
 }
 
+/** A completed playoff week: the bracket games (winners and Toilet Bowl) and their labels. */
+export interface PlayoffWeek {
+  week: number;
+  games: { a: number; b: number; aP: number; bP: number; label: string }[];
+}
+
+/**
+ * Playoff weeks as recap entries, so the homepage week selector carries on past
+ * the regular season. There is no top-six bonus in the playoffs.
+ */
+export function playoffRecaps(season: string, weeks: PlayoffWeek[]) {
+  return weeks.map((pw) => {
+    const games = pw.games.map((g) => {
+      const [a, aP, b, bP] = g.aP >= g.bP ? [g.a, g.aP, g.b, g.bP] : [g.b, g.bP, g.a, g.aP];
+      return { a, b, aP: round(aP, 2), bP: round(bP, 2), w: aP === bP ? null : a, margin: round(aP - bP, 2), label: g.label };
+    });
+    // Title games first, the Toilet Bowl last.
+    const order = ["Championship", "Semifinal", "Quarterfinal", "Third place", "Fifth place", "Playoffs", "Toilet Bowl"];
+    games.sort((x, y) => order.indexOf(x.label) - order.indexOf(y.label));
+    const scores = games.flatMap((g) => [{ r: g.a, p: g.aP }, { r: g.b, p: g.bP }]).sort((x, y) => y.p - x.p);
+    return { season, week: pw.week, playoff: true, games, topSix: [], high: scores[0], low: scores[scores.length - 1] };
+  });
+}
+
 export interface SeasonBundleInput {
   season: string;
   complete: boolean;
@@ -200,6 +227,7 @@ export interface SeasonBundleInput {
   movesByRoster?: Map<number, number>;
   faabLeftByRoster?: Map<number, number>;
   maxPFByRoster?: Map<number, number>;
+  playoffWeeks?: PlayoffWeek[];
   root?: string;
 }
 
@@ -212,7 +240,7 @@ export function buildSeasonBundle(input: SeasonBundleInput) {
     powerHistory: loadPowerSnapshots(input.season, input.root),
     recaps: attachArticles(
       input.season,
-      computeRecaps(input.season, input.rowsByWeek),
+      [...computeRecaps(input.season, input.rowsByWeek), ...playoffRecaps(input.season, input.playoffWeeks ?? [])] as WeekRecap[],
       input.root,
     ),
   };

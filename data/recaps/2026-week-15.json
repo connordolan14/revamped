@@ -1,0 +1,181 @@
+{
+  "season": 2026,
+  "week": 15,
+  "generated_at": "2026-12-22T05:57:22.542Z",
+  "source_data_hash": "063b81300ed75fec",
+  "prompt_versions": {
+    "research": "recap-research-v1",
+    "writer": "recap-writer-v1",
+    "editor": "recap-editor-v1"
+  },
+  "models": {
+    "research": "claude-code-session",
+    "writer": "human",
+    "editor": "claude-code-session"
+  },
+  "recap": {
+    "title": "Week 15 Recap",
+    "body": [
+      "Patrick Mahomes and Rashee Rice combined for 8.16 fantasy points on Monday night. Hunter Henry scored 7.65 on a single catch with eight seconds remaining. I suspect this is not how Mark 2.0 envisioned winning a playoff game when it assembled its roster, but there are worse things to be doing than playing for $900 next weekend.",
+      "Mark 2.0 entered Monday Night Football with a 12.25-point lead over Hanging With Hernandez, which disappeared as Kenneth Walker rushed for 113 yards and two touchdowns. Walker became Kansas City's first 1,000-yard rusher since Kareem Hunt in 2017, back when Patrick Mahomes was backing up Alex Smith and Travis Kelce had his own dating show on E!.",
+      "Kansas City had an opportunity to run out the clock before the Patriots forced a turnover on downs with 90 seconds remaining. The ensuing drive featured a fourth-down conversion, a hook-and-ladder involving Rhamondre Stevenson and the game-winning touchdown to Hunter Henry. Between the two fantasy playoff games, there was an extraordinary amount of money riding on the offensive capabilities of Tommy DeVito.",
+      "Stevenson accounted for 124 yards from scrimmage and contributed 14.4 points as Green Egbukas & Ham eliminated BrendanBall03, 121.88 to 120.63. Earlier in the weekend, Jahmyr Gibbs and Bo Nix had contributed 51.74 points between them, but it took the Patriots' final possession to put the sixth seed through to the semifinals.",
+      "The cruelest part for BrendanBall03 was that New England's first touchdown of the evening came on a 49-yard pass to Eli Raridon, who finished with 15.75 points on its bench. Starting tight end Dalton Kincaid contributed 1.35 despite Josh Allen throwing four touchdown passes against Chicago.",
+      "Henry's touchdown secured a 108.37 to 99.61 victory for Mark 2.0. The franchise entered the playoffs having lost consecutive games to the tenth- and eleventh-place teams and is now one victory away from the championship. Cam Ward, rather than Mahomes, was its highest-scoring quarterback.",
+      "Over in the Toilet Bowl, The Permanent Rebuild scored 145.09, exceeding its previous season high by 36.02 points and outscoring all four teams participating in the quarterfinals. For fourteen weeks, this franchise couldn't finish in the top half of league scoring. In its first week of postseason football, it finished third.",
+      "Caleb Williams contributed 32.04 points against Buffalo, including a completion to himself after one of his passes was deflected at the line of scrimmage. After watching The Permanent Rebuild for most of the season, I can understand his reluctance to involve another player. Josh Allen's 33.54 points weren't enough for jtyurconic2, which lost 145.09 to 120.68.",
+      "It Hurts When I Pitts defeated Injured Reserve 114.08 to 88.08 behind 22.4 points from Blake Corum and another 16.4 from Tommy DeVito. Injured Reserve received zero points from three starters, providing a fitting reminder of how the franchise got its name.",
+      "The New York Mudbones scored 186.64 on a first-round bye, following last week's league-record 196.76. Bryce Young threw four touchdowns against Cincinnati, Chuba Hubbard ran for two more, and all ten starters reached double figures. The New York Mudbones would have beaten Hanging With Hernandez using just their five highest-scoring players.",
+      "New England Keys also had a productive weekend off, scoring 146.43 behind Jordan Love and D.J. Moore, whose two touchdowns against his former team helped Buffalo end Chicago's nine-game winning streak.",
+      "Both semifinal matchups are rematches. Green Egbukas & Ham has lost twice to New York Mudbones this season, while Mark 2.0 defeated New England Keys in Week 6.",
+      "Four teams remain, and for the first time this season, everybody competing for the championship next weekend is guaranteed to get something for Christmas."
+    ],
+    "for_the_record": [
+      {
+        "text": "**Kenneth Walker ended an eight-season drought for Kansas City running backs.** The Chiefs hadn't had a 1,000-yard rusher in any season in which Patrick Mahomes was their starting quarterback.",
+        "fact_ids": [
+          "walker-chiefs-1000-yards-week15"
+        ]
+      },
+      {
+        "text": "**Josh Allen became the first quarterback in NFL history to throw at least four touchdown passes in consecutive victories in which his team overcame deficits of 14 points or more.**",
+        "fact_ids": [
+          "allen-four-tds-comebacks-week15"
+        ]
+      },
+      {
+        "text": "**Bryce Young joined Tom Brady as the only quarterbacks to record 300 passing yards, four passing touchdowns and a passer rating of at least 145 in consecutive games.**",
+        "fact_ids": [
+          "young-brady-consecutive-games-week15"
+        ]
+      },
+      {
+        "text": "**Jahmyr Gibbs reached 2,031 scrimmage yards and 21 touchdowns, establishing a new Detroit single-season touchdown record with three games remaining.**",
+        "fact_ids": [
+          "gibbs-lions-td-record-week15"
+        ]
+      }
+    ],
+    "used_body_fact_ids": [],
+    "external_context_used": [
+      "chiefs-patriots-mnf-henry-week15",
+      "walker-chiefs-1000-yards-week15",
+      "williams-self-completion-week15",
+      "young-four-tds-week15",
+      "moore-bills-bears-week15",
+      "allen-four-tds-comebacks-week15",
+      "young-brady-consecutive-games-week15",
+      "gibbs-lions-td-record-week15"
+    ],
+    "team_bits_used": [
+      {
+        "team": "Mark 2.0",
+        "theme": "won a playoff game on Hunter Henry's last-minute catch with Mahomes and Rice at 8.16"
+      },
+      {
+        "team": "BrendanBall03",
+        "theme": "eliminated by 1.25 with Raridon's 15.75 on the bench"
+      },
+      {
+        "team": "The Permanent Rebuild",
+        "theme": "third-highest score in its first postseason week"
+      },
+      {
+        "team": "Injured Reserve",
+        "theme": "three zeros, living up to the name"
+      }
+    ],
+    "opening_mechanism": "Mahomes and Rice at 8.16 while Hunter Henry's single catch wins Mark 2.0 a playoff game",
+    "ending_mechanism": "Everybody left is guaranteed something for Christmas",
+    "playoff_bracket": {
+      "title": "Playoff bracket",
+      "note": "Teams are reseeded after each round, with the highest remaining seed playing the lowest.",
+      "rounds": [
+        {
+          "name": "Quarterfinals",
+          "week": 15,
+          "games": [
+            {
+              "a": {
+                "seed": 3,
+                "roster_id": 12,
+                "short": "Brendan",
+                "points": 120.63,
+                "won": false
+              },
+              "b": {
+                "seed": 6,
+                "roster_id": 3,
+                "short": "Egbukas",
+                "points": 121.88,
+                "won": true
+              }
+            },
+            {
+              "a": {
+                "seed": 4,
+                "roster_id": 4,
+                "short": "Hernandez",
+                "points": 99.61,
+                "won": false
+              },
+              "b": {
+                "seed": 5,
+                "roster_id": 11,
+                "short": "Mark 2.0",
+                "points": 108.37,
+                "won": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "Semifinals",
+          "week": 16,
+          "games": [
+            {
+              "a": {
+                "seed": 1,
+                "roster_id": 7,
+                "short": "Mudbones"
+              },
+              "b": {
+                "seed": 6,
+                "roster_id": 3,
+                "short": "Egbukas"
+              }
+            },
+            {
+              "a": {
+                "seed": 2,
+                "roster_id": 8,
+                "short": "Keys"
+              },
+              "b": {
+                "seed": 5,
+                "roster_id": 11,
+                "short": "Mark 2.0"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Championship",
+          "week": 17,
+          "games": [
+            {
+              "a": {
+                "label": "Semi winner",
+                "short": "Winner"
+              },
+              "b": {
+                "label": "Semi winner",
+                "short": "Winner"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

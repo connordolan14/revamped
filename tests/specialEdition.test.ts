@@ -90,12 +90,40 @@ describe("recap bracket and draft order", () => {
     }, root);
     const [r] = attachArticles("2026", [recap(14)], root) as any[];
     expect(r.article.playoffBracket.rounds[0].games[0]).toEqual({
-      a: { seed: 1, rosterId: 7, label: null, short: null },
-      b: { seed: null, rosterId: null, label: "Lowest-seeded winner", short: null },
+      a: { seed: 1, rosterId: 7, label: null, short: null, points: null, won: null },
+      b: { seed: null, rosterId: null, label: "Lowest-seeded winner", short: null, points: null, won: null },
     });
     expect(r.article.draftOrder.rows).toEqual([
       { pick: "1.01", rosterId: 1, pf: 1119.44, maxPF: 1429.03, playoff: false },
       { pick: "1.07", rosterId: 3, pf: 1689.32, maxPF: 1931.02, playoff: true },
     ]);
+  });
+});
+
+describe("playoff weeks", () => {
+  it("become recap entries with labelled games, title games first and no top-six", async () => {
+    const { playoffRecaps } = await import("../src/pipeline/bundle.js");
+    const [r] = playoffRecaps("2026", [{ week: 15, games: [
+      { a: 1, b: 9, aP: 145.09, bP: 120.68, label: "Toilet Bowl" },
+      { a: 12, b: 3, aP: 120.63, bP: 121.88, label: "Quarterfinal" },
+    ] }]) as any[];
+    expect(r.playoff).toBe(true);
+    expect(r.topSix).toEqual([]);
+    expect(r.games.map((g: any) => g.label)).toEqual(["Quarterfinal", "Toilet Bowl"]);
+    expect(r.games[0]).toMatchObject({ a: 3, aP: 121.88, b: 12, bP: 120.63, w: 3, margin: 1.25 });
+    expect(r.high).toEqual({ r: 1, p: 145.09 });
+  });
+
+  it("build a matchups-only recap context with byes", async () => {
+    const { playoffWeekContext } = await import("../src/pipeline/generateRecap.js");
+    const ctx = playoffWeekContext("2026", 15,
+      [{ user_id: "u1", display_name: "a" }, { user_id: "u2", display_name: "b", metadata: { team_name: "Bees" } }, { user_id: "u3", display_name: "c" }],
+      [{ roster_id: 1, owner_id: "u1" }, { roster_id: 2, owner_id: "u2" }, { roster_id: 3, owner_id: "u3" }],
+      [{ roster_id: 1, matchup_id: 1, points: 100 }, { roster_id: 2, matchup_id: 1, points: 90 }, { roster_id: 3, matchup_id: null, points: 120 }],
+    ) as any;
+    expect(ctx.facts).toEqual([]);
+    expect(ctx.matchups).toHaveLength(1);
+    expect(ctx.matchups[0].b.teamName).toBe("Bees");
+    expect(ctx.byes.map((t: any) => t.rosterId)).toEqual([3]);
   });
 });

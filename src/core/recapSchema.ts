@@ -48,7 +48,7 @@ export interface RecapArticle {
 }
 
 /** A bracket slot: a seeded team, or a placeholder label ("Lowest remaining seed"). */
-export interface BracketSide { seed?: number; roster_id?: number; label?: string; short?: string; }
+export interface BracketSide { seed?: number; roster_id?: number; label?: string; short?: string; points?: number; won?: boolean; }
 
 /** The persisted envelope, matching persisted-recap-schema.json. */
 export interface PersistedRecap {

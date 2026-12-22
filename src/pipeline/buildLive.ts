@@ -11,7 +11,7 @@ import { computeHistory, computeRecords, SeasonInput, MatchRow } from "../core/h
 import { round } from "../core/stats.js";
 import { readFileSync } from "node:fs";
 import { marked } from "marked";
-import { buildBundleDocument, buildSeasonBundle, BundleTeam, powerShape, rosterHistoryShape } from "./bundle.js";
+import { buildBundleDocument, buildSeasonBundle, BundleTeam, PlayoffWeek, powerShape, rosterHistoryShape } from "./bundle.js";
 import { computeRosterHistory, eventsFromDraft, eventsFromTransactions, RosterEvent, RosterWeek } from "../core/rosterHistory.js";
 import { loadPowerSnapshots, PowerSnapshot, savePowerSnapshot } from "./powerHistory.js";
 
@@ -96,6 +96,38 @@ async function playedIn(season: string, week: number): Promise<string[] | undefi
 // Postseason roster snapshots: one per team per winners-bracket game, round r
 // being week playoffStart + r - 1. Placement games below 3rd (p >= 5) are
 // consolation and don't count; byes have no game, so they don't either.
+// Completed playoff weeks of the current season as recap entries: each paired
+// matchup labelled from the winners or losers (Toilet Bowl) bracket.
+async function fetchPlayoffGames(leagueId: string, playoffStart: number, liveWeek: number): Promise<PlayoffWeek[]> {
+  const wb: any[] = (await fetchJson(`https://api.sleeper.app/v1/league/${leagueId}/winners_bracket`)) || [];
+  const lb: any[] = (await fetchJson(`https://api.sleeper.app/v1/league/${leagueId}/losers_bracket`)) || [];
+  const rounds = Math.max(0, ...wb.map((m) => m.r || 0));
+  const label = (a: number, b: number, r: number) => {
+    const same = (m: any) => m.r === r && ((m.t1 === a && m.t2 === b) || (m.t1 === b && m.t2 === a));
+    const w = wb.find(same);
+    if (w) {
+      if (w.p === 1) return "Championship";
+      if (w.p != null) return `${w.p === 3 ? "Third" : "Fifth"} place`;
+      return r === rounds - 1 ? "Semifinal" : "Quarterfinal";
+    }
+    return lb.find(same) ? "Toilet Bowl" : "Playoffs";
+  };
+  const out: PlayoffWeek[] = [];
+  for (let r = 1; r <= rounds; r++) {
+    const week = playoffStart + r - 1;
+    if (week >= liveWeek) break;
+    const ms = await sleeper.matchups(leagueId, week).catch(() => []);
+    if (!ms?.some((m) => (m.points ?? 0) > 0)) continue;
+    const byMatch = new Map<number, typeof ms>();
+    for (const m of ms) if (m.matchup_id != null) byMatch.set(m.matchup_id, [...(byMatch.get(m.matchup_id) ?? []), m]);
+    const games = [...byMatch.values()].filter((pair) => pair.length === 2).map(([x, y]) => ({
+      a: x.roster_id, b: y.roster_id, aP: x.points ?? 0, bP: y.points ?? 0, label: label(x.roster_id, y.roster_id, r),
+    }));
+    if (games.length) out.push({ week, games });
+  }
+  return out;
+}
+
 async function fetchPlayoffWeeks(leagueId: string, season: string, playoffStart: number, liveWeek: number): Promise<RosterWeek[]> {
   const wb: any[] = (await fetchJson(`https://api.sleeper.app/v1/league/${leagueId}/winners_bracket`)) || [];
   const teamsByWeek = new Map<number, Set<number>>();
@@ -324,6 +356,9 @@ async function main() {
       movesByRoster: moves,
       faabLeftByRoster: isCurrent ? faabLeftByRoster : undefined,
       maxPFByRoster: sd.maxPFByRoster,
+      playoffWeeks: isCurrent && !sd.complete
+        ? await fetchPlayoffGames(sd.leagueId, (leagueBySeasonId.get(sd.season)?.settings.playoff_week_start ?? 15), Number(state.week))
+        : [],
     });
     // A score can look complete before Monday Night Football ends. Archive only
     // weeks Sleeper has moved past, then calculate that exact week's view even

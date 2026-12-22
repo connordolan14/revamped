@@ -351,6 +351,7 @@ td.rank { color: var(--muted); font-weight: 600; width: 30px; text-align: center
 .wk-match-name { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:15px; font-weight:600; }
 .wk-match-pts { font-variant-numeric:tabular-nums; font-weight:700; font-size:16px; flex:0 0 auto; }
 .wk-match-side.lose .wk-match-pts { font-weight:600; }
+.wk-match-label { font-size:10.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); font-weight:600; margin-bottom:-2px; }
 .wk-match-legend { display:flex; align-items:center; gap:6px; margin-top:10px; padding-top:10px; border-top:1px solid var(--hair); font-size:12px; color:var(--muted); }
 .wk-select-row { display:flex; align-items:center; gap:10px; margin:2px 0 16px; }
 .wk-select-pair { display:flex; align-items:center; gap:10px; }
@@ -628,6 +629,7 @@ tr.playoff-line td { border-bottom:2px solid var(--accent-line); }
   grid-template-rows:auto 34px 34px 10px 34px 34px; }
 .pbx-h { display:flex; justify-content:space-between; align-items:baseline; gap:6px; padding:0 2px 6px; min-width:0; }
 .pbx-wk { font-size:11px; color:var(--faint); white-space:nowrap; }
+.pbx.scored { grid-template-columns:minmax(0,1.3fr) 24px minmax(0,1fr) 24px minmax(0,.75fr); }
 .pbx-box { background:var(--surface-2); border:1px solid var(--hair); border-radius:var(--r-sm); display:grid; grid-template-rows:1fr 1fr; overflow:hidden; min-width:0; }
 .pbx-box.qf1, .pbx-box.sf1 { grid-row:2 / 4; }
 .pbx-box.qf2, .pbx-box.sf2 { grid-row:5 / 7; }
@@ -644,6 +646,11 @@ tr.playoff-line td { border-bottom:2px solid var(--accent-line); }
 .pbx-seed { flex:none; width:10px; text-align:center; font-size:11px; font-weight:700; color:var(--muted); font-variant-numeric:tabular-nums; }
 .pbx-nm { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .pbx-t.open { color:var(--muted); font-weight:500; font-size:12px; }
+.pbx-pts { flex:none; margin-left:auto; font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; color:var(--ink-2); }
+.pbx-t.won .pbx-pts { color:var(--ink); font-weight:700; }
+.pbx-t.lost { color:var(--muted); font-weight:500; }
+.pbx-t.lost .ava { opacity:.55; }
+.pbx-t.lost .pbx-pts { color:var(--muted); font-weight:500; }
 .pb-note { margin-top:10px; }
 @media (max-width:560px){
   .pbx { grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,.5fr); }
@@ -655,4 +662,10 @@ tr.playoff-line td { border-bottom:2px solid var(--accent-line); }
   .pbx-h .pbx-wk { display:none; }
 }
 @media (max-width:380px){ .pbx-t .ava { display:none; } }
+@media (max-width:560px){
+  .pbx.scored { grid-template-columns:minmax(0,1.25fr) 12px minmax(0,.95fr) 12px minmax(0,.58fr); }
+  .pbx.scored .pbx-t .ava { display:none; }
+  .pbx.scored .pbx-t { font-size:11.5px; }
+  .pbx-pts { font-size:11px; }
+}
 }

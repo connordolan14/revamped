@@ -25,6 +25,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { sleeper, fetchLeagueChain } from "../core/sleeper.js";
 import { buildRecapContext, RecapContext } from "../core/recapContext.js";
+import { windowForSeasonWeek } from "../core/recapWindow.js";
 import { recapInputFromSleeper, SleeperLike } from "./recapInput.js";
 import { fetchStarterValues, starterStrength, nameKey } from "../core/rosterStrength.js";
 import { fetchDynastyValues } from "../core/fantasycalc.js";
@@ -111,6 +112,7 @@ export async function fetchWeekContext(season: string, week: number): Promise<Re
   }
 
   const regWeeks = (lg.settings.playoff_week_start ?? 15) - 1;
+  if (week > regWeeks) return playoffWeekContext(season, week, users as any, rosters as any, matchups as any);
   const rowsByWeek: Record<string, MatchRow[]> = {};
   for (let w = 1; w <= Math.min(week, regWeeks); w++) {
     const ms = w === week ? matchups : await sleeper.matchups(lg.league_id, w).catch(() => []);
@@ -169,6 +171,44 @@ export async function fetchWeekContext(season: string, week: number): Promise<Re
   };
   // The window is derived from `season`, not from live NFL state.
   return buildRecapContext(recapInputFromSleeper(s, { season, week, rowsByWeek, priorMeetings, allTimeHighWeek, rosterScores }));
+}
+
+/**
+ * Playoff weeks have no regular-season story engine behind them (standings,
+ * power and the top-six bonus are frozen), so the packet carries the week's
+ * matchups and teams only. That is enough to hash the source data and to
+ * validate a hand-written recap's names; it has no fact candidates.
+ */
+export function playoffWeekContext(
+  season: string,
+  week: number,
+  users: { user_id: string; display_name: string; metadata?: { team_name?: string } }[],
+  rosters: { roster_id: number; owner_id: string }[],
+  matchups: { roster_id: number; matchup_id: number | null; points: number }[],
+): RecapContext {
+  const byUser = new Map(users.map((u) => [u.user_id, u]));
+  const teams = rosters.map((r) => {
+    const u = byUser.get(r.owner_id);
+    const handle = u?.display_name ?? `roster-${r.roster_id}`;
+    return { rosterId: r.roster_id, handle, teamName: u?.metadata?.team_name || handle, slug: handle.toLowerCase() };
+  });
+  const team = (rid: number) => teams.find((t) => t.rosterId === rid)!;
+  const byMatch = new Map<number, typeof matchups>();
+  for (const m of matchups) if (m.matchup_id != null) byMatch.set(m.matchup_id, [...(byMatch.get(m.matchup_id) ?? []), m]);
+  const games = [...byMatch.values()].filter((pair) => pair.length === 2).map(([x, y]) => ({
+    a: { ...team(x.roster_id), points: x.points }, b: { ...team(y.roster_id), points: y.points },
+  }));
+  const win = windowForSeasonWeek(season, week);
+  return {
+    season, week, publicationDate: win.publicationDate, contextWindow: win.contextWindow,
+    playoffWeek: true,
+    teams,
+    matchups: games,
+    byes: matchups.filter((m) => m.matchup_id == null).map((m) => ({ ...team(m.roster_id), points: m.points })),
+    facts: [],
+    players: { topStarters: [], highestBench: [], benchBlunders: [] },
+    transactions: [],
+  } as unknown as RecapContext;
 }
 
 /** Validation options derived from a week's context and research packet. */
