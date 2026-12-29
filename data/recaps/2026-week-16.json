@@ -1,0 +1,195 @@
+{
+  "season": 2026,
+  "week": 16,
+  "generated_at": "2026-12-29T05:12:23.284Z",
+  "source_data_hash": "5af8a45b0247a206",
+  "prompt_versions": {
+    "research": "recap-research-v1",
+    "writer": "recap-writer-v1",
+    "editor": "recap-editor-v1"
+  },
+  "models": {
+    "research": "claude-code-session",
+    "writer": "human",
+    "editor": "claude-code-session"
+  },
+  "recap": {
+    "title": "Week 16 Recap",
+    "body": [
+      "Over the past three weeks, the New York Mudbones have scored 196.76 points against Dan Ackerly, 186.64 points against nobody, and 101.02 points against Green Egbukas & Ham.",
+      "For the second consecutive year, the best regular-season team in Revamped League will be playing for third place.",
+      "It was a strange weekend to be eliminated from the playoffs considering both Jaxon Smith-Njigba and Justin Jefferson broke NFL receiving records. Smith-Njigba now has ten games this season with 100 receiving yards and a touchdown, while Jefferson has accumulated more receiving yards through seven seasons than any player in NFL history. Between them, they had 31.6 fantasy points this weekend.",
+      "There was considerably more production out of the other side of the matchup, where Emeka Egbuka had his best game of the season against Atlanta and Brock Bowers caught nine passes for 99 yards against Tennessee. Green Egbukas & Ham won 138.61 to 101.02, scoring fewer points than it did in its Week 12 loss to the New York Mudbones or its highest-scoring weeks earlier this year. After finishing tenth last season and sneaking into the playoffs on a tiebreaker this season, Green Egbukas & Ham will be playing for $900 next weekend.",
+      "Joe Burrow threw four touchdown passes against Indianapolis on Saturday despite passing for just 117 yards. Samaje Perine had 137 rushing yards, two touchdowns and, in the tenth year of his NFL career, the best fantasy performance of anybody in Revamped League this weekend. Unfortunately for Woodys Toy Box, Perine was on the bench and Tony Pollard and Sam LaPorta were on somebody else's roster. The latter two contributed 22.75 points in New England Keys' 19.94-point victory over Mark 2.0.",
+      "Woodys Toy Box defeated It Hurts When I Pitts 93.59 to 74.23, while BrendanBall03 won the $90 fifth-place prize against Hanging With Hernandez. Had the playoffs started a week later, BrendanBall03's 136.97 points would have beaten all but one team in the league. Dalton Kincaid scored 16.35, his best performance since being responsible for 1.35 of the 120.63 points that sent BrendanBall03 into the fifth-place game.",
+      "The Jets shut out the Patriots for the first time since 1993, with Garrett Wilson contributing 22.1 fantasy points to Injured Reserve and Tommy DeVito contributing 1.96 to It Hurts When I Pitts. Injured Reserve beat jtyurconic2 123.63 to 93.94, despite another 26.14 points from Josh Allen.",
+      "The Permanent Rebuild's 88.55-point decline from last weekend exceeds its average weekly score during the regular season. Chris Renna was the beneficiary this time, winning 123.51 to 56.54. There is some cruelty to the fact that chrisrenna17's two postseason scores would have been sufficient to reach the championship from the sixth seed had he won the points-for tiebreak vs Green.",
+      "That sets up Woodys Toy Box against chrisrenna17 in the Toilet Bowl final next weekend. Renna won both of their regular-season meetings, 142.31 to 96.01 in Week 3 and 127.67 to 115.02 in Week 14.",
+      "New England Keys and Green Egbukas & Ham split their regular-season series, with the defending champions failing to reach 94 points in either meeting. In Week 13, Green Egbukas & Ham won by nearly 33 points and did so on the same weekend that Dan Ackerly won his only regular-season game of the season, a result that helped determine who would qualify for the playoffs."
+    ],
+    "for_the_record": [
+      {
+        "text": "**Jaxon Smith-Njigba has joined Jerry Rice, Cooper Kupp and Ja'Marr Chase as the only players to record 100 receptions, 1,700 receiving yards and 15 touchdowns in a single season.**",
+        "fact_ids": [
+          "jsn-100-1700-15-week16"
+        ]
+      },
+      {
+        "text": "**Justin Jefferson joined Mike Evans as the only receivers to surpass 1,000 receiving yards in each of their first seven NFL seasons.**",
+        "fact_ids": [
+          "jefferson-seven-1000-yard-seasons-week16"
+        ]
+      },
+      {
+        "text": "**Brock Bowers surpassed Mike Ditka's record of thirteen games with at least 90 receiving yards by a tight end through his first three seasons.**",
+        "fact_ids": [
+          "bowers-ditka-90-yard-games-week16"
+        ]
+      },
+      {
+        "text": "**Ashton Jeanty became the first running back in NFL history to record 55 receptions, 1,300 scrimmage yards and five receiving touchdowns in each of his first two seasons.**",
+        "fact_ids": [
+          "jeanty-first-two-seasons-week16"
+        ]
+      },
+      {
+        "text": "**Calais Campbell recorded three sacks against Cleveland at 40 years and 117 days old.** The last player over 40 to record three sacks in a game was Clay Matthews in 1996. For clarification, that's the father of the former Green Bay Packers linebacker.",
+        "fact_ids": [
+          "campbell-three-sacks-at-40-week16"
+        ]
+      }
+    ],
+    "used_body_fact_ids": [],
+    "external_context_used": [
+      "jefferson-receiving-yards-seven-seasons-week16",
+      "burrow-four-tds-117-yards-week16",
+      "perine-137-yards-week16",
+      "jets-shutout-patriots-week16",
+      "jsn-100-1700-15-week16",
+      "jefferson-seven-1000-yard-seasons-week16",
+      "bowers-ditka-90-yard-games-week16",
+      "jeanty-first-two-seasons-week16",
+      "campbell-three-sacks-at-40-week16"
+    ],
+    "team_bits_used": [
+      {
+        "team": "New York Mudbones",
+        "theme": "best regular-season team playing for third place again"
+      },
+      {
+        "team": "Green Egbukas & Ham",
+        "theme": "tiebreaker sixth seed into the championship"
+      },
+      {
+        "team": "Woodys Toy Box",
+        "theme": "Perine's league-best game on the bench, Pollard and LaPorta on another roster"
+      },
+      {
+        "team": "The Permanent Rebuild",
+        "theme": "88.55-point drop a week after its best score"
+      }
+    ],
+    "opening_mechanism": "Mudbones' last three scores by opponent",
+    "ending_mechanism": "Ackerly's only win shaping the playoff field and the final",
+    "playoff_bracket": {
+      "title": "Playoff bracket",
+      "note": "Third-place game in Week 17: New York Mudbones vs Mark 2.0.",
+      "rounds": [
+        {
+          "name": "Quarterfinals",
+          "week": 15,
+          "games": [
+            {
+              "a": {
+                "seed": 3,
+                "roster_id": 12,
+                "short": "Brendan",
+                "points": 120.63,
+                "won": false
+              },
+              "b": {
+                "seed": 6,
+                "roster_id": 3,
+                "short": "Egbukas",
+                "points": 121.88,
+                "won": true
+              }
+            },
+            {
+              "a": {
+                "seed": 4,
+                "roster_id": 4,
+                "short": "Hernandez",
+                "points": 99.61,
+                "won": false
+              },
+              "b": {
+                "seed": 5,
+                "roster_id": 11,
+                "short": "Mark 2.0",
+                "points": 108.37,
+                "won": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "Semifinals",
+          "week": 16,
+          "games": [
+            {
+              "a": {
+                "seed": 1,
+                "roster_id": 7,
+                "short": "Mudbones",
+                "points": 101.02,
+                "won": false
+              },
+              "b": {
+                "seed": 6,
+                "roster_id": 3,
+                "short": "Egbukas",
+                "points": 138.61,
+                "won": true
+              }
+            },
+            {
+              "a": {
+                "seed": 2,
+                "roster_id": 8,
+                "short": "Keys",
+                "points": 121.03,
+                "won": true
+              },
+              "b": {
+                "seed": 5,
+                "roster_id": 11,
+                "short": "Mark 2.0",
+                "points": 101.09,
+                "won": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "Championship",
+          "week": 17,
+          "games": [
+            {
+              "a": {
+                "seed": 2,
+                "roster_id": 8,
+                "short": "Keys"
+              },
+              "b": {
+                "seed": 6,
+                "roster_id": 3,
+                "short": "Egbukas"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
